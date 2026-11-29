@@ -1,0 +1,23 @@
+packages:
+  - '.'
+
+# Make sure we only use specific package versions, no ranges
+savePrefix: ''
+
+# Security settings
+minimumReleaseAge: 1440 # minimum number of minutes that must pass after a version is published before pnpm will install it
+
+# Peer dependency settings
+strictPeerDependencies: true # fail to install if peer dependencies are missing or incompatible
+
+# Pinned transitive versions, carried over from package.json's npm overrides
+overrides:
+  '@humanfs/node': ^0.17.0
+  micromatch>picomatch: ^2.3.2
+  tinyglobby>picomatch: ^4.0.7
+  fdir>picomatch: ^4.0.7
+
+# Dependencies allowed to run install scripts (pnpm blocks them by default)
+allowBuilds:
+  '@parcel/watcher': true
+  unrs-resolver: true
