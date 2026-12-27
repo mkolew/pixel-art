@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Funksome | Pixel Art',
+  title: 'Pixel Art',
   description: 'Create Pixel Art',
 };
 
