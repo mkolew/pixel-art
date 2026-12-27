@@ -79,12 +79,8 @@ export function FormField(props: FormFieldProps) {
           </div>
         )}
       </div>
-      {props.errorMsg && (
-        <span className={`${styles.message} ${styles['error-message']}`}>{props.errorMsg}</span>
-      )}
-      {props.successMsg && (
-        <span className={`${styles.message} ${styles['success-message']}`}>{props.successMsg}</span>
-      )}
+      {props.errorMsg && <span className={`${styles.message} ${styles['error-message']}`}>{props.errorMsg}</span>}
+      {props.successMsg && <span className={`${styles.message} ${styles['success-message']}`}>{props.successMsg}</span>}
     </div>
   );
 }

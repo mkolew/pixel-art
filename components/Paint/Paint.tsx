@@ -160,12 +160,7 @@ export function Paint() {
    * @param color of the square
    * @param drawEmpty fill stroke when grid rendering or when using the eraser
    */
-  function drawSquare(
-    context: CanvasRenderingContext2D,
-    square: Square | null,
-    color: string,
-    drawEmpty: boolean,
-  ) {
+  function drawSquare(context: CanvasRenderingContext2D, square: Square | null, color: string, drawEmpty: boolean) {
     if (square) {
       updateSquares(square, color, drawEmpty);
 
@@ -188,13 +183,7 @@ export function Paint() {
    * @param color of one square
    * @param drawEmpty fill stroke when grid rendering or when using the eraser
    */
-  function fillCanvas(
-    context: CanvasRenderingContext2D,
-    square: Square | null,
-    clickedSquare: Square | null,
-    color: string,
-    drawEmpty: boolean,
-  ) {
+  function fillCanvas(context: CanvasRenderingContext2D, square: Square | null, clickedSquare: Square | null, color: string, drawEmpty: boolean) {
     if (square && clickedSquare) {
       if ((clickedSquare.color !== color && square.color === clickedSquare.color) || drawEmpty) {
         drawSquare(context, square, color, drawEmpty);
@@ -414,36 +403,19 @@ export function Paint() {
           </Button>
         </span>
         <div className={`${styles.toolbar} ${!isToolbarOpen ? styles.collapsed : ''}`}>
-          <Button
-            type="icon"
-            highlighted={mode === Mode.DRAW}
-            onClick={() => modeChange(Mode.DRAW)}
-          >
+          <Button type="icon" highlighted={mode === Mode.DRAW} onClick={() => modeChange(Mode.DRAW)}>
             <RiPencilFill color="white" size="100%" />
           </Button>
-          <Button
-            type="icon"
-            highlighted={mode === Mode.ERASE}
-            onClick={() => modeChange(Mode.ERASE)}
-          >
+          <Button type="icon" highlighted={mode === Mode.ERASE} onClick={() => modeChange(Mode.ERASE)}>
             <RiEraserFill color="white" size="100%" />
           </Button>
-          <Button
-            type="icon"
-            highlighted={mode === Mode.FILL}
-            onClick={() => modeChange(Mode.FILL)}
-          >
+          <Button type="icon" highlighted={mode === Mode.FILL} onClick={() => modeChange(Mode.FILL)}>
             <RiPaintFill color="white" size="100%" />
           </Button>
         </div>
         <div className={`${styles.actionbar} ${!isToolbarOpen ? styles.collapsed : ''}`}>
           <Button type="icon" onClick={handeColorBtnClick} bgColor={selectedColor}>
-            <input
-              type="color"
-              className={styles['color-palette']}
-              onChange={handleColorChange}
-              ref={colorPicker}
-            />
+            <input type="color" className={styles['color-palette']} onChange={handleColorChange} ref={colorPicker} />
             <RiPaletteLine color="white" size="100%" />
           </Button>
           <Button type="icon" onClick={undo}>
@@ -473,28 +445,14 @@ export function Paint() {
         />
         <div className={styles.examples}>
           {Array.from({ length: 6 }, (_, i) => (
-            <Button
-              type="icon"
-              key={i}
-              onClick={() => loadFromJson(`/assets/${i}_funksome.json`, canvasCtx)}
-            >
-              <NextImage
-                src={`/assets/${i}_funksome.png`}
-                alt={`Funksome example ${i}`}
-                width={81.5}
-                height={81.5}
-              />
+            <Button type="icon" key={i} onClick={() => loadFromJson(`/assets/${i}_funksome.json`, canvasCtx)}>
+              <NextImage src={`/assets/${i}_funksome.png`} alt={`Funksome example ${i}`} width={81.5} height={81.5} />
             </Button>
           ))}
         </div>
       </div>
       {showPopUp && (
-        <PopUp
-          title="Name the drawing"
-          onSubmit={save}
-          onClose={() => setShowPopUp(false)}
-          submitDisabled={buttonDisabled}
-        >
+        <PopUp title="Name the drawing" onSubmit={save} onClose={() => setShowPopUp(false)} submitDisabled={buttonDisabled}>
           <FormField
             type="text"
             name="name"

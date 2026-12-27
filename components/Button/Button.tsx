@@ -16,9 +16,7 @@ export function Button(props: ButtonProps) {
   return (
     <button
       type="button"
-      className={`${styles.button} ${styles[props.type]} ${
-        props.highlighted ? 'highlighted' : ''
-      } ${props.inForm ? styles['in-form'] : ''}`}
+      className={`${styles.button} ${styles[props.type]} ${props.highlighted ? 'highlighted' : ''} ${props.inForm ? styles['in-form'] : ''}`}
       onClick={props.onClick}
       disabled={props.disabled}
       style={props.bgColor ? { backgroundColor: props.bgColor } : {}}

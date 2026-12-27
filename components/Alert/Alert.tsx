@@ -22,11 +22,7 @@ export function Alert(props: AlertProps) {
   const IconTag = icons[props.type];
 
   return (
-    <div
-      className={`${styles.alert} ${styles[props.type]} ${
-        props.isToast ? styles['toast-alert'] : ''
-      }`}
-    >
+    <div className={`${styles.alert} ${styles[props.type]} ${props.isToast ? styles['toast-alert'] : ''}`}>
       <IconTag size={25} />
       <span>{props.message}</span>
       {props.children}

@@ -18,7 +18,10 @@ compatibility_date = "2026-09-12"
 # workers_dev = false turns off the <name>.<subdomain>.workers.dev URL, which would otherwise
 # serve a second public copy of the same site for search engines to find.
 workers_dev = false
-routes = [{ pattern = "pixelart.funksome.com", custom_domain = true }]
+routes = [
+  { pattern = "pixelart.funksome.com", custom_domain = true },
+  { pattern = "pixelart.kolev.work", custom_domain = true },
+]
 
 [assets]
 directory = "out"

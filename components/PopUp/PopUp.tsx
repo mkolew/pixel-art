@@ -49,9 +49,7 @@ export function PopUp(props: PopUpProps) {
           <GoX color="white" size={34} />
         </Button>
       </div>
-      <div className={`${styles.main} ${props.clean ? 'no-padding no-border' : ''}`}>
-        {props.children}
-      </div>
+      <div className={`${styles.main} ${props.clean ? 'no-padding no-border' : ''}`}>{props.children}</div>
       {props.onSubmit && (
         <div className={styles.actions}>
           <Button type="primary" onClick={props.onSubmit} disabled={props.submitDisabled}>
