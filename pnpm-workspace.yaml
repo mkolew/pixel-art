@@ -21,3 +21,6 @@ overrides:
 allowBuilds:
   '@parcel/watcher': true
   unrs-resolver: true
+  # wrangler's own, for the deploy step that adds wrangler
+  esbuild: true
+  workerd: true
